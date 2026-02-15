@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Performance Report — GDRLabs | Feb 1–13, 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF9;
+            --surface: #FFFFFF;
+            --border: #E8E5E0;
+            --border-light: #F0EEEA;
+            --text-primary: #1B1513;
+            --text-secondary: #6B6560;
+            --text-muted: #9B9590;
+            --accent: #FF4A00;
+            --accent-light: #FFF1EB;
+            --green: #1A7A4C;
+            --green-light: #ECFDF3;
+            --blue: #1D4FD7;
+            --blue-light: #EEF2FF;
+            --amber: #B45309;
+            --amber-light: #FFFBEB;
+            --gray: #6B6560;
+            --gray-light: #F5F4F2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 48px 32px 64px;
+        }
+
+        /* Top Label */
+        .top-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 32px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .header-left h1 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .header-meta span {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .header-meta strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .header-right {
+            flex-shrink: 0;
+            padding-top: 4px;
+        }
+
+        .influx-logo {
+            height: 38px;
+            width: auto;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 36px;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .metric-value {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .metric-value .unit {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            opacity: 0.6;
+        }
+
+        .metric-card.green .metric-value { color: var(--green); }
+        .metric-card.blue .metric-value { color: var(--blue); }
+        .metric-card.amber .metric-value { color: var(--amber); }
+        .metric-card.gray .metric-value { color: var(--gray); }
+
+        .metric-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .metric-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .badge-green { color: var(--green); background: var(--green-light); }
+        .badge-blue { color: var(--blue); background: var(--blue-light); }
+        .badge-amber { color: var(--amber); background: var(--amber-light); }
+        .badge-gray { color: var(--gray); background: var(--gray-light); }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Highlights */
+        .highlights-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .highlight-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: var(--green-light);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .highlight-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .highlight-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer .sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .page { padding: 32px 20px 48px; }
+            .header { flex-direction: column-reverse; gap: 20px; }
+            .header-right { align-self: flex-end; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .metric-value { font-size: 36px; }
+            .header-left h1 { font-size: 26px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .page { padding: 24px; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <div class="top-label">AI Agent Bi-Weekly Performance Report</div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>GDRLabs</h1>
+                <div class="header-meta">
+                    <span><strong>Period:</strong> Feb 1 – 13, 2026</span>
+                    <span><strong>Team:</strong> Influx</span>
+                    <span><strong>Date:</strong> Feb 14, 2026</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="https://influx.com" target="_blank" rel="noopener">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEwIiBoZWlnaHQ9IjE0NyIgdmlld0JveD0iMCAwIDYxNCAxNzciIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0yMzcuMzIzIDM0LjMyODNIMjE2Ljg0OFYxNDguOTA3SDIzNy4zMjNWMzQuMzI4M1oiIGZpbGw9IiMxQjE1MTMiLz4KPHBhdGggZD0iTTI1NC4yODIgMTQ4LjkwN0gyNzMuOTdWOTQuNDE3QzI3Ni4xMzYgODYuMjA2MSAyODMuODE0IDgxLjE2NzYgMjkyLjI4IDgxLjE2NzZDMzAzLjUwMiA4MS4xNjc2IDMwOC44MTggODcuODg1NiAzMDguODE4IDk4LjE0OTJWMTQ4LjkwN0gzMjguNTA1Vjk0Ljk3NjlDMzI4LjUwNSA3Ni42ODkgMzE3LjQ4IDY0LjE4NiAyOTcuNTk2IDY0LjE4NkMyODcuMzU4IDY0LjE4NiAyNzguNjk1IDY4LjY2NDcgMjczLjk3IDczLjg4OThWNjYuMDUyMUgyNTQuMjgyVjE0OC45MDdaIiBmaWxsPSIjMUIxNTEzIi8+CjxwYXRoIGQ9Ik0zOTUuMjUyIDI3Ljk4MzVDMzkxLjcwOCAyNi40OTA2IDM4Ny45NjcgMjUuNzQ0MSAzODIuMjU4IDI1Ljc0NDFDMzY1LjkxNyAyNS43NDQxIDM1My41MTQgMzUuNDQ3OSAzNTMuNTE0IDUzLjE3NlY2Ni4wNTIxSDMzOC4zNTRWODEuNTQwOUgzNTMuNTE0VjE0OC45MDdIMzcyLjgwOFY4MS41NDA5SDM5MS45MDVWNjYuMDUyMUgzNzIuODA4VjU0LjQ4MjJDMzcyLjgwOCA0Ni4yNzE0IDM3Ny43MyA0MS43OTI3IDM4NS42MDUgNDEuNzkyN0MzODguNzU1IDQxLjc5MjcgMzkyLjI5OSA0Mi41MzkxIDM5NS4yNTIgNDQuNDA1M1YyNy45ODM1WiIgZmlsbD0iIzFCMTUxMyIvPgo8cGF0aCBkPSJNNDI2LjIzNyAyNy42MTAySDQwNi41NDlWMTQ4LjkwN0g0MjYuMjM3VjI3LjYxMDJaIiBmaWxsPSIjMUIxNTEzIi8+CjxwYXRoIGQ9Ik01MTYuNTEzIDY2LjA1MjFINDk2LjgyNlYxMjAuNTQzQzQ5NC42NiAxMjguNzUzIDQ4Ny4xNzkgMTMzLjc5MiA0NzguNzEzIDEzMy43OTJDNDY3LjQ5MSAxMzMuNzkyIDQ2Mi4zNzIgMTI3LjA3NCA0NjIuMzcyIDExNi44MVY2Ni4wNTIxSDQ0Mi42ODRWMTE5Ljk4M0M0NDIuNjg0IDEzOC4yNzEgNDUzLjUxMyAxNTAuNzc0IDQ3My4zOTcgMTUwLjc3NEM0ODMuNjM1IDE1MC43NzQgNDkyLjEwMSAxNDYuMjk1IDQ5Ni44MjYgMTQxLjA3VjE0OC45MDdINTE2LjUxM1Y2Ni4wNTIxWiIgZmlsbD0iIzFCMTUxMyIvPgo8cGF0aCBkPSJNNjExLjYzNyA2Ni4wNTIxSDU5MC41NzJMNTcwLjg4NCA5Mi4xNzc3TDU1MS43ODcgNjYuMDUyMUg1MjkuNTRMNTU5LjY2MiAxMDYuMzZMNTI3LjE3NyAxNDguOTA3SDU0OC4yNDNMNTcwLjA5NiAxMTkuNjFMNTkxLjc1MyAxNDguOTA3SDYxNEw1ODEuMzE4IDEwNS42MTRMNjExLjYzNyA2Ni4wNTIxWiIgZmlsbD0iIzFCMTUxMyIvPgo8cGF0aCBkPSJNMTE2Ljg1OSAxMzEuNTQ5QzEwOC42MjMgMTM2Ljg5MiA5OC44MjkgMTQwLjIzIDg4LjE0NDggMTQwLjIzQzc3LjQ2MDYgMTQwLjIzIDY3LjY2NjcgMTM3LjExNCA1OS40MzEgMTMxLjU0OUwzMy42MTA4IDE1Ny41OTJDNDguNTI0MSAxNjkuMzg5IDY3LjY2NjcgMTc2LjUxMiA4OC4xNDQ4IDE3Ni41MTJDMTA4LjYyMyAxNzYuNTEyIDEyNy43NjUgMTY5LjM4OSAxNDIuNjc5IDE1Ny41OTJMMTE2Ljg1OSAxMzEuNTQ5Wk0zNi4yODE4IDg0LjM2NzRDMzYuMjgxOCA3Ny42ODMyIDM5LjM5OCA2Ny44ODkzIDQ0Ljk2MjcgNTkuNjUzNUwxOC45MiAzMy42MTA4QzcuMTIyODEgNDguNzQ2NyAwIDY3LjY2NjcgMCA4OC4zNjc0QzAgMTA5LjA2OCA3LjEyMjgxIDEyNy45ODggMTguOTIgMTQyLjkwMUw0NC45NjI3IDExNi44NTlDMzkuMzk4IDEwOC42MjMgMzYuMjgxOCA5OC44MjkgMzYuMjgxOCA4OC4zNjc0Wk04OC4zNjc0IDBDNjcuNjY2NyAwIDQ4Ljc0NjcgNy4xMjI4MSAzMy44MzM0IDE4LjkyTDU5Ljg3NjEgNDQuOTYyN0M2OC4xMTE5IDM5LjYyMDYgNzcuOTA1NyAzNi4yODE4IDg4LjU5IDM2LjI4MThDOTkuMjc0MiAzNi4yODE4IDEwOS4wNjggMzkuMzk4IDExNy4zMDQgNDQuOTYyN0wxNDIuOTAxIDE4LjkyQzEyNy45ODggNy4xMjI4MSAxMDguODQ1IDAgODguMzY3NCAwWk0xNTcuNTkyIDMzLjYxMDhMMTMxLjU0OSA1OS42NTM1QzEzNi44OTIgNjcuODg5MyAxNDAuMjMgNzcuNjgzMiAxNDAuMjMgODguMzY3NEMxNDAuMjMgOTguODI5IDEzNy4xMTQgMTA0Ljg0NSAxMzEuNTQ5IDExNy4wODFMMTU3LjU5MiAxNDMuMTI0QzE2OS4zODkgMTI4LjIxMSAxNzYuNTEyIDEwOS4wNjggMTc2LjUxMiA4OC41OUMxNzYuNTEyIDY4LjExMTkgMTY5LjM4OSA0OC43NDY3IDE1Ny41OTIgMzMuNjEwOFoiIGZpbGw9IiNGRjRBMDAiLz4KPC9zdmc+Cg==" alt="Influx" class="influx-logo" />
+                </a>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Metrics -->
+        <div class="metrics-grid">
+
+            <!-- CSAT -->
+            <div class="metric-card gray">
+                <div class="metric-label">AI Agent CSAT</div>
+                <div class="metric-value">N/A</div>
+                <div class="metric-desc">No CSAT survey data collected this period. Recommend enabling post-resolution surveys to begin tracking.</div>
+                <div class="metric-badge badge-gray">⏸ Not Tracked</div>
+            </div>
+
+            <!-- Closed Tickets -->
+            <div class="metric-card green">
+                <div class="metric-label">Closed Tickets</div>
+                <div class="metric-value">85</div>
+                <div class="metric-desc">Total tickets fully resolved by the AI Agent this period with no human escalation needed.</div>
+                <div class="metric-badge badge-green">▲ High Volume</div>
+            </div>
+
+            <!-- First Response Time -->
+            <div class="metric-card blue">
+                <div class="metric-label">First Response</div>
+                <div class="metric-value">17<span class="unit">s</span></div>
+                <div class="metric-desc">Near-instant first replies ensure customers get help the moment they reach out.</div>
+                <div class="metric-badge badge-blue">✦ Instant</div>
+            </div>
+
+            <!-- Avg Response Time -->
+            <div class="metric-card amber">
+                <div class="metric-label">Avg Response</div>
+                <div class="metric-value">21<span class="unit">s</span></div>
+                <div class="metric-desc">Consistent sub-30s response time maintained across all follow-up interactions.</div>
+                <div class="metric-badge badge-amber">✦ Excellent</div>
+            </div>
+
+        </div>
+
+        <!-- Performance Highlights -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-icon">🏆</div>
+                <div class="section-title">Performance Highlights</div>
+            </div>
+            <div class="highlights-list">
+                <div class="highlight-item">
+                    <div class="highlight-check">✓</div>
+                    <div class="highlight-text"><strong>85 tickets closed</strong> — fully autonomous resolution within the 13-day period</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-check">✓</div>
+                    <div class="highlight-text"><strong>17s first response</strong> — near-instant customer engagement around the clock</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-check">✓</div>
+                    <div class="highlight-text"><strong>21s avg response</strong> — tight consistency between first and follow-up replies</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-check">✓</div>
+                    <div class="highlight-text"><strong>No CSAT yet</strong> — recommend enabling surveys to complete the performance picture</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>GDRLabs — Influx AI Agent Management</p>
+            <p class="sub">Report generated Feb 15, 2026</p>
+        </div>
+
+    </div>
+</body>
+</html>
